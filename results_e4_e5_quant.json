@@ -1,0 +1,26 @@
+{
+  "E3_FP16_Graph": {
+    "weight_size_mb": 239.0,
+    "peak_vram_b1_mb": 281.8,
+    "b1_decode_tok_s": 482.7,
+    "b1_itl_p50_ms": 2.0,
+    "b8_decode_tok_s": 3183.6,
+    "fw2_val_ppl": 33.01
+  },
+  "E4_INT8_Graph": {
+    "weight_size_mb": 143.3,
+    "peak_vram_b1_mb": 200.4,
+    "b1_decode_tok_s": 332.2,
+    "b1_itl_p50_ms": 2.92,
+    "b8_decode_tok_s": 2377.1,
+    "fw2_val_ppl": 33.03
+  },
+  "E5_INT4_Graph": {
+    "weight_size_mb": 95.3,
+    "peak_vram_b1_mb": 167.5,
+    "b1_decode_tok_s": 217.2,
+    "b1_itl_p50_ms": 4.45,
+    "b8_decode_tok_s": 1618.3,
+    "fw2_val_ppl": 35.75
+  }
+}

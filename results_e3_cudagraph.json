@@ -1,0 +1,102 @@
+[
+  {
+    "batch": 1,
+    "prompt_len": 128,
+    "gen_len": 64,
+    "E0": {
+      "ttft_ms": 15.01,
+      "decode_tok_s": 72.4,
+      "itl_p50_ms": 13.27,
+      "itl_p95_ms": 16.57,
+      "peak_vram_mb": 284.8
+    },
+    "E3_cudagraph": {
+      "ttft_ms": 13.94,
+      "decode_tok_s": 507.2,
+      "itl_p50_ms": 1.88,
+      "itl_p95_ms": 2.38,
+      "peak_vram_mb": 293.8
+    },
+    "speedup": 7.01
+  },
+  {
+    "batch": 1,
+    "prompt_len": 512,
+    "gen_len": 64,
+    "E0": {
+      "ttft_ms": 15.77,
+      "decode_tok_s": 71.6,
+      "itl_p50_ms": 13.48,
+      "itl_p95_ms": 16.8,
+      "peak_vram_mb": 334.1
+    },
+    "E3_cudagraph": {
+      "ttft_ms": 14.66,
+      "decode_tok_s": 445.7,
+      "itl_p50_ms": 2.17,
+      "itl_p95_ms": 2.6,
+      "peak_vram_mb": 335.6
+    },
+    "speedup": 6.22
+  },
+  {
+    "batch": 4,
+    "prompt_len": 128,
+    "gen_len": 64,
+    "E0": {
+      "ttft_ms": 14.98,
+      "decode_tok_s": 289.2,
+      "itl_p50_ms": 13.34,
+      "itl_p95_ms": 16.81,
+      "peak_vram_mb": 347.4
+    },
+    "E3_cudagraph": {
+      "ttft_ms": 15.0,
+      "decode_tok_s": 1672.6,
+      "itl_p50_ms": 2.31,
+      "itl_p95_ms": 2.99,
+      "peak_vram_mb": 346.7
+    },
+    "speedup": 5.78
+  },
+  {
+    "batch": 8,
+    "prompt_len": 128,
+    "gen_len": 64,
+    "E0": {
+      "ttft_ms": 19.07,
+      "decode_tok_s": 559.9,
+      "itl_p50_ms": 14.06,
+      "itl_p95_ms": 16.92,
+      "peak_vram_mb": 407.5
+    },
+    "E3_cudagraph": {
+      "ttft_ms": 16.19,
+      "decode_tok_s": 3295.0,
+      "itl_p50_ms": 2.3,
+      "itl_p95_ms": 3.06,
+      "peak_vram_mb": 404.4
+    },
+    "speedup": 5.88
+  },
+  {
+    "batch": 8,
+    "prompt_len": 512,
+    "gen_len": 64,
+    "E0": {
+      "ttft_ms": 28.03,
+      "decode_tok_s": 604.1,
+      "itl_p50_ms": 13.11,
+      "itl_p95_ms": 15.76,
+      "peak_vram_mb": 719.3
+    },
+    "E3_cudagraph": {
+      "ttft_ms": 26.28,
+      "decode_tok_s": 2530.4,
+      "itl_p50_ms": 3.03,
+      "itl_p95_ms": 3.78,
+      "peak_vram_mb": 681.2
+    },
+    "speedup": 4.19
+  }
+]
