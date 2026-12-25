@@ -1,0 +1,78 @@
+{
+  "layer_microbench": [
+    {
+      "layer": "Q/O Proj",
+      "K": 768,
+      "N": 768,
+      "fp16_us": 38.91,
+      "e4_unfused_us": 62.46,
+      "e8_fused_us": 46.42,
+      "e8_vs_e4": 1.35,
+      "e8_vs_fp16": 0.84,
+      "max_err_vs_e4": 0.00098
+    },
+    {
+      "layer": "K/V Proj",
+      "K": 768,
+      "N": 256,
+      "fp16_us": 38.91,
+      "e4_unfused_us": 67.36,
+      "e8_fused_us": 46.83,
+      "e8_vs_e4": 1.44,
+      "e8_vs_fp16": 0.83,
+      "max_err_vs_e4": 0.00098
+    },
+    {
+      "layer": "FFN Gate/Up",
+      "K": 768,
+      "N": 2048,
+      "fp16_us": 38.29,
+      "e4_unfused_us": 64.51,
+      "e8_fused_us": 46.43,
+      "e8_vs_e4": 1.39,
+      "e8_vs_fp16": 0.82,
+      "max_err_vs_e4": 0.00098
+    },
+    {
+      "layer": "FFN Down",
+      "K": 2048,
+      "N": 768,
+      "fp16_us": 38.8,
+      "e4_unfused_us": 61.18,
+      "e8_fused_us": 46.14,
+      "e8_vs_e4": 1.33,
+      "e8_vs_fp16": 0.84,
+      "max_err_vs_e4": 0.00098
+    }
+  ],
+  "e2e_b1_t128": {
+    "E3_FP16_CUDAGraph": {
+      "ttft_ms": 14.55,
+      "decode_tok_s": 469.4,
+      "itl_p50_ms": 1.99,
+      "itl_p95_ms": 2.71,
+      "peak_vram_mb": 724.5
+    },
+    "E4_Unfused_INT8": {
+      "ttft_ms": 17.81,
+      "decode_tok_s": 320.1,
+      "itl_p50_ms": 2.95,
+      "itl_p95_ms": 3.79,
+      "peak_vram_mb": 732.6
+    },
+    "E8_Fused_INT8": {
+      "ttft_ms": 18.3,
+      "decode_tok_s": 515.9,
+      "itl_p50_ms": 1.78,
+      "itl_p95_ms": 2.69,
+      "peak_vram_mb": 740.7
+    },
+    "E8_Fused_INT8_AllTriton": {
+      "ttft_ms": 16.86,
+      "decode_tok_s": 672.2,
+      "itl_p50_ms": 1.37,
+      "itl_p95_ms": 2.04,
+      "peak_vram_mb": 748.8
+    }
+  }
+}
