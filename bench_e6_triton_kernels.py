@@ -1,11 +1,11 @@
 """
 E6 Benchmark: Custom Triton GPU Kernels (Fused RMSNorm & Fused SwiGLU) vs. PyTorch Eager
-on NVIDIA GeForce RTX 4070 Ti (Peak HBM Bandwidth = 504.2 GB/s).
+on NVIDIA GeForce RTX 4070 Ti (Peak DRAM Bandwidth = 504.2 GB/s, GDDR6X).
 
 Measures:
-  - Numerical parity (max abs error vs. PyTorch FP32 reference)
+  - Numerical parity (max abs error vs. PyTorch FP32 reference, with random weights)
   - Kernel latency (us, p50) across decode (M=1, 8, 32) and prefill (M=512, 2048, 8192) shapes
-  - Effective HBM Bandwidth (GB/s) & % of RTX 4070 Ti theoretical peak (504.2 GB/s)
+  - Effective DRAM Bandwidth (GB/s) & % of RTX 4070 Ti theoretical peak (504.2 GB/s)
 """
 import json
 import time
@@ -65,7 +65,7 @@ def main():
 
     # 2. Phase 2: Fused RMSNorm (Mini-Llama3-125M hidden_dim = 768)
     D = 768
-    w = torch.ones(D, device=device, dtype=torch.float16)
+    w = torch.randn(D, device=device, dtype=torch.float16)
     rms_results = []
     print(f"\n[Phase 2] Fused RMSNorm (D={D}, FP16) — Eager PyTorch vs. Custom Triton")
     for M in [1, 8, 32, 512, 2048, 8192]:
@@ -166,12 +166,12 @@ def main():
         ax.set_xticks(x)
         ax.set_xticklabels([str(m) for m in ms])
         ax.set_xlabel("Rows / Tokens (M)")
-        ax.set_ylabel("Effective HBM Bandwidth (GB/s)")
+        ax.set_ylabel("Effective DRAM Bandwidth (GB/s)")
         ax.set_title(title)
         ax.grid(axis="y", alpha=0.25)
         ax.legend(fontsize=8.5)
 
-    fig.suptitle("E6: Custom Triton GPU Kernels — Effective HBM Bandwidth vs. RTX 4070 Ti Peak", fontsize=12)
+    fig.suptitle("E6: Custom Triton GPU Kernels — Effective Bandwidth vs. RTX 4070 Ti Peak DRAM", fontsize=12)
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig_e6_triton_roofline.png", dpi=180, bbox_inches="tight")
     fig.savefig(FIG_DIR / "fig_e6_triton_roofline.pdf", bbox_inches="tight")

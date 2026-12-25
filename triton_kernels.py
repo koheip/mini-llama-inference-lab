@@ -3,7 +3,7 @@ Mini-Llama Inference Lab — Custom GPU Kernels in Triton (RTX 4070 Ti, Ada Love
 
 Implements:
   - Phase 1: Vector Add (educational coalesced memory access baseline)
-  - Phase 2: Fused RMSNorm (single HBM read/write per row, FP32 accumulation in SRAM)
+  - Phase 2: Fused RMSNorm (single DRAM read/write per row, FP32 accumulation in SRAM)
   - Phase 3: Fused SwiGLU elementwise activation (silu(gate) * up in a single kernel)
 """
 import torch
@@ -40,7 +40,7 @@ def _rmsnorm_fwd_kernel(
     EPS: tl.constexpr,
     BLOCK_SIZE: tl.constexpr,
 ):
-    """Fused RMSNorm: 1 program per row, single HBM read of X & W, FP32 reduction in registers."""
+    """Fused RMSNorm: 1 program per row, single DRAM read of X & W, FP32 reduction in registers."""
     row_idx = tl.program_id(0)
     col_offsets = tl.arange(0, BLOCK_SIZE)
     mask = col_offsets < N_COLS
@@ -84,7 +84,7 @@ def triton_rmsnorm(x: torch.Tensor, weight: torch.Tensor, eps: float = 1e-6) -> 
 
 @triton.jit
 def _swiglu_fwd_kernel(gate_ptr, up_ptr, out_ptr, n_elements, BLOCK_SIZE: tl.constexpr):
-    """Fused SwiGLU elementwise: out = (gate * sigmoid(gate)) * up in a single HBM pass."""
+    """Fused SwiGLU elementwise: out = (gate * sigmoid(gate)) * up in a single DRAM pass."""
     pid = tl.program_id(0)
     offsets = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)
     mask = offsets < n_elements

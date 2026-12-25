@@ -1,0 +1,135 @@
+{
+  "parity": {
+    "E7a_TritonRMS": {
+      "exact_equal": true,
+      "token_match_pct": 100.0
+    },
+    "E7b_TritonSwiGLU": {
+      "exact_equal": true,
+      "token_match_pct": 100.0
+    },
+    "E7c_TritonBoth": {
+      "exact_equal": true,
+      "token_match_pct": 100.0
+    }
+  },
+  "benchmarks": [
+    {
+      "batch": 1,
+      "prompt_len": 128,
+      "gen_len": 64,
+      "variants": {
+        "E3_PyTorch": {
+          "ttft_ms": 14.73,
+          "decode_tok_s": 496.6,
+          "itl_p50_ms": 1.86,
+          "itl_p95_ms": 2.83,
+          "peak_vram_mb": 561.6,
+          "vs_e3": 1.0
+        },
+        "E7a_TritonRMS": {
+          "ttft_ms": 12.4,
+          "decode_tok_s": 632.9,
+          "itl_p50_ms": 1.46,
+          "itl_p95_ms": 2.24,
+          "peak_vram_mb": 569.7,
+          "vs_e3": 1.274
+        },
+        "E7b_TritonSwiGLU": {
+          "ttft_ms": 14.26,
+          "decode_tok_s": 502.6,
+          "itl_p50_ms": 1.84,
+          "itl_p95_ms": 2.82,
+          "peak_vram_mb": 577.9,
+          "vs_e3": 1.012
+        },
+        "E7c_TritonBoth": {
+          "ttft_ms": 12.4,
+          "decode_tok_s": 641.6,
+          "itl_p50_ms": 1.45,
+          "itl_p95_ms": 2.33,
+          "peak_vram_mb": 586.0,
+          "vs_e3": 1.292
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "prompt_len": 128,
+      "gen_len": 64,
+      "variants": {
+        "E3_PyTorch": {
+          "ttft_ms": 13.63,
+          "decode_tok_s": 3262.6,
+          "itl_p50_ms": 2.29,
+          "itl_p95_ms": 3.22,
+          "peak_vram_mb": 680.4,
+          "vs_e3": 1.0
+        },
+        "E7a_TritonRMS": {
+          "ttft_ms": 12.0,
+          "decode_tok_s": 3969.4,
+          "itl_p50_ms": 1.87,
+          "itl_p95_ms": 2.64,
+          "peak_vram_mb": 688.5,
+          "vs_e3": 1.217
+        },
+        "E7b_TritonSwiGLU": {
+          "ttft_ms": 18.56,
+          "decode_tok_s": 3254.9,
+          "itl_p50_ms": 2.29,
+          "itl_p95_ms": 3.21,
+          "peak_vram_mb": 696.6,
+          "vs_e3": 0.998
+        },
+        "E7c_TritonBoth": {
+          "ttft_ms": 11.83,
+          "decode_tok_s": 3955.5,
+          "itl_p50_ms": 1.89,
+          "itl_p95_ms": 2.56,
+          "peak_vram_mb": 704.7,
+          "vs_e3": 1.212
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "prompt_len": 512,
+      "gen_len": 64,
+      "variants": {
+        "E3_PyTorch": {
+          "ttft_ms": 26.67,
+          "decode_tok_s": 2464.8,
+          "itl_p50_ms": 3.03,
+          "itl_p95_ms": 4.06,
+          "peak_vram_mb": 982.4,
+          "vs_e3": 1.0
+        },
+        "E7a_TritonRMS": {
+          "ttft_ms": 24.0,
+          "decode_tok_s": 2854.2,
+          "itl_p50_ms": 2.63,
+          "itl_p95_ms": 3.48,
+          "peak_vram_mb": 991.3,
+          "vs_e3": 1.158
+        },
+        "E7b_TritonSwiGLU": {
+          "ttft_ms": 27.04,
+          "decode_tok_s": 2493.6,
+          "itl_p50_ms": 3.04,
+          "itl_p95_ms": 3.9,
+          "peak_vram_mb": 998.6,
+          "vs_e3": 1.012
+        },
+        "E7c_TritonBoth": {
+          "ttft_ms": 23.47,
+          "decode_tok_s": 2890.0,
+          "itl_p50_ms": 2.61,
+          "itl_p95_ms": 3.43,
+          "peak_vram_mb": 1007.5,
+          "vs_e3": 1.173
+        }
+      }
+    }
+  ]
+}
