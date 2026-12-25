@@ -1,0 +1,41 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "results": [
+    {
+      "size": 512,
+      "cublas_ms": 0.018,
+      "triton_ms": 0.048,
+      "cublas_tflops": 14.8,
+      "triton_tflops": 5.6,
+      "pct_cublas": 37.7,
+      "max_abs_err": 0.0
+    },
+    {
+      "size": 1024,
+      "cublas_ms": 0.042,
+      "triton_ms": 0.045,
+      "cublas_tflops": 51.2,
+      "triton_tflops": 47.7,
+      "pct_cublas": 93.2,
+      "max_abs_err": 0.00098
+    },
+    {
+      "size": 2048,
+      "cublas_ms": 0.228,
+      "triton_ms": 0.224,
+      "cublas_tflops": 75.2,
+      "triton_tflops": 76.6,
+      "pct_cublas": 101.8,
+      "max_abs_err": 0.00195
+    },
+    {
+      "size": 4096,
+      "cublas_ms": 1.749,
+      "triton_ms": 1.747,
+      "cublas_tflops": 78.6,
+      "triton_tflops": 78.7,
+      "pct_cublas": 100.1,
+      "max_abs_err": 0.0
+    }
+  ]
+}
