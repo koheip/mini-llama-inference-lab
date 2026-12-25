@@ -1,0 +1,9 @@
+{
+  "n_prompts": 20,
+  "gen_len": 64,
+  "total_tokens": 1280,
+  "e8_alltriton_vs_e4_exact_seq_pct": 100.0,
+  "e8_alltriton_vs_e4_token_match_pct": 100.0,
+  "e8_alltriton_vs_fp16_exact_seq_pct": 80.0,
+  "e8_alltriton_vs_fp16_token_match_pct": 83.52
+}
