@@ -1,0 +1,45 @@
+{
+  "parity_e18c_vs_e8": true,
+  "benchmarks": {
+    "E3_FP16_PyTorch": {
+      "decode_median": 489.1,
+      "decode_p25": 487.0,
+      "decode_p75": 490.6,
+      "itl_p50_ms": 1.92,
+      "itl_p95_ms": 2.77,
+      "ttft_ms": 12.7
+    },
+    "E8_Triton_INT8": {
+      "decode_median": 670.5,
+      "decode_p25": 669.0,
+      "decode_p75": 673.7,
+      "itl_p50_ms": 1.39,
+      "itl_p95_ms": 2.2,
+      "ttft_ms": 15.19
+    },
+    "E18a_CUDA_RMS": {
+      "decode_median": 654.0,
+      "decode_p25": 641.6,
+      "decode_p75": 655.9,
+      "itl_p50_ms": 1.43,
+      "itl_p95_ms": 2.17,
+      "ttft_ms": 12.39
+    },
+    "E18b_CUDA_GEMV": {
+      "decode_median": 706.1,
+      "decode_p25": 701.1,
+      "decode_p75": 711.7,
+      "itl_p50_ms": 1.32,
+      "itl_p95_ms": 1.88,
+      "ttft_ms": 13.04
+    },
+    "E18c_CUDA_Both": {
+      "decode_median": 686.2,
+      "decode_p25": 677.2,
+      "decode_p75": 688.9,
+      "itl_p50_ms": 1.37,
+      "itl_p95_ms": 2.03,
+      "ttft_ms": 12.23
+    }
+  }
+}
