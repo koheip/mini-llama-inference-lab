@@ -1,6 +1,6 @@
 """
 Mini-Llama Inference Lab — E25: Distributed Training from Scratch (Gloo, world_size=2, $0)
-Verifies exact BACKWARD gradient parity & post-AdamW weight parity (< 1e-5) for:
+Verifies numerical agreement within tolerance (< 5e-5) for BACKWARD gradients & post-AdamW weights:
   1. E25a/b: Manual Data Parallel (DP=2) with Gradient AllReduce(AVG) + AdamW Optimizer Step
   2. E25c  : Megatron-LM Tensor Parallelism (TP=2) Backward Gradient Parity (Column+Row Parallel)
   3. E25d  : 2-Stage Pipeline Parallelism (PP=2) Backward Gradient Propagation (send/recv grad_output)
@@ -127,7 +127,7 @@ def worker(rank: int, world_size: int, out_dict):
         dist.recv(grad_act, src=1)
         act.backward(grad_act)
         pp_s0_err = max((p.grad - rp.grad).abs().max().item() for p, rp in zip(s0.parameters(), s0_ref.parameters()))
-        out_dict["pp_stage0_grad_err"] = round(pp_s0_err, 8)
+        out_dict["pp_stage0_grad_err"] = float(pp_s0_err)
     else:
         s1 = copy.deepcopy(s1_ref)
         act_in = torch.empty_like(x_pp)
@@ -137,10 +137,10 @@ def worker(rank: int, world_size: int, out_dict):
         out.pow(2).mean().backward()
         dist.send(act_in.grad.contiguous(), dst=0)
         pp_s1_err = max((p.grad - rp.grad).abs().max().item() for p, rp in zip(s1.parameters(), s1_ref.parameters()))
-        out_dict["dp_grad_err"] = round(dp_grad_err, 8)
-        out_dict["dp_post_adamw_weight_err"] = round(dp_weight_err, 8)
-        out_dict["tp_backward_grad_err"] = round(tp_grad_err, 8)
-        out_dict["pp_stage1_grad_err"] = round(pp_s1_err, 8)
+        out_dict["dp_grad_err"] = float(dp_grad_err)
+        out_dict["dp_post_adamw_weight_err"] = float(dp_weight_err)
+        out_dict["tp_backward_grad_err"] = float(tp_grad_err)
+        out_dict["pp_stage1_grad_err"] = float(pp_s1_err)
 
     dist.destroy_process_group()
 

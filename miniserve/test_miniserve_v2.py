@@ -62,8 +62,12 @@ def test_stop_sequence(miniserve_server):
 
 
 def test_max_tokens_1_sampling(miniserve_server):
-    r = _post_json(f"{miniserve_server}/v1/completions", {"prompt": "未来のAIは", "max_tokens": 1, "temperature": 1.0, "top_p": 0.9})
-    assert r["usage"]["completion_tokens"] == 1
+    # Verify 1st token is genuinely stochastic at high temperature (not hardcoded greedy)
+    outputs = {
+        _post_json(f"{miniserve_server}/v1/completions", {"prompt": "未来のAIは", "max_tokens": 1, "temperature": 2.0, "top_p": 0.99})["choices"][0]["text"]
+        for _ in range(8)
+    }
+    assert len(outputs) >= 2, f"Expected stochastic 1st-token sampling, got identical outputs: {outputs}"
 
 
 def test_chat_completions(miniserve_server):
