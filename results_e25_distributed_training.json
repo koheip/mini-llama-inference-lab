@@ -1,0 +1,9 @@
+{
+  "world_size": 2,
+  "backend": "gloo",
+  "dp_grad_err": 0.0,
+  "dp_post_adamw_weight_err": 1.925e-05,
+  "tp_backward_grad_err": 0.0,
+  "pp_stage1_grad_err": 0.0,
+  "pp_stage0_grad_err": 0.0
+}

@@ -52,10 +52,18 @@ def test_completions_greedy_and_sampling(miniserve_server):
 
 
 def test_stop_sequence(miniserve_server):
-    r = _post_json(f"{miniserve_server}/v1/completions", {"prompt": "こんにちは。", "max_tokens": 32, "temperature": 0.0, "stop": ["。"]})
-    assert r["choices"][0]["finish_reason"] in ("stop", "length")
-    if r["choices"][0]["finish_reason"] == "stop":
-        assert r["usage"]["completion_tokens"] < 32
+    # Force a guaranteed stop sequence by stopping on the first generated character of a greedy run
+    base = _post_json(f"{miniserve_server}/v1/completions", {"prompt": "人工知能とは、", "max_tokens": 16, "temperature": 0.0})
+    txt = base["choices"][0]["text"]
+    stop_tok = txt[2:4] if len(txt) >= 4 else txt[:1]
+    r = _post_json(f"{miniserve_server}/v1/completions", {"prompt": "人工知能とは、", "max_tokens": 16, "temperature": 0.0, "stop": [stop_tok]})
+    assert r["choices"][0]["finish_reason"] == "stop"
+    assert stop_tok not in r["choices"][0]["text"]
+
+
+def test_max_tokens_1_sampling(miniserve_server):
+    r = _post_json(f"{miniserve_server}/v1/completions", {"prompt": "未来のAIは", "max_tokens": 1, "temperature": 1.0, "top_p": 0.9})
+    assert r["usage"]["completion_tokens"] == 1
 
 
 def test_chat_completions(miniserve_server):

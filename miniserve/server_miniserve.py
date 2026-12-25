@@ -30,11 +30,15 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from inference_engines import load_base_125m
-from bench_e21_miniserve import PagedKVCacheManager, Request as BaseRequest, prefill_request
+import os
+from inference_engines import load_base_125m, apply_rope
+from bench_e21_miniserve import PagedKVCacheManager, Request as BaseRequest
 from bench_e22_paged_attention import triton_paged_attn_decode
 
-TOK_PATH = Path(r"C:\Users\kohei\.gemini\antigravity\scratch\mini-llm\runs_125m_logs\tokenizer_ja_32k.json")
+TOK_PATH = Path(os.environ.get(
+    "MINISERVE_TOK_PATH",
+    r"C:\Users\kohei\.gemini\antigravity\scratch\mini-llm\runs_125m_logs\tokenizer_ja_32k.json",
+))
 
 
 class ChatMessage(BaseModel):
@@ -87,6 +91,48 @@ def sample_next_token(logits: torch.Tensor, temperature: float, top_p: float) ->
         choice = torch.multinomial(sorted_probs, num_samples=1)
         return int(sorted_idx[choice].item())
     return int(torch.multinomial(probs, num_samples=1).item())
+
+
+@torch.no_grad()
+def prefill_with_sampling(model, kv_mgr: PagedKVCacheManager, job: ServeJob, device) -> int:
+    """Prefill using last-token-only LM head + per-request temperature/top_p sampling on token 1!"""
+    r = job.req
+    T0 = len(r.prompt_ids)
+    needed = (T0 + kv_mgr.block_size - 1) // kv_mgr.block_size
+    r.block_table.extend(kv_mgr.alloc_blocks(needed))
+    p = torch.tensor([r.prompt_ids], device=device, dtype=torch.long)
+    x = model.token_embedding(p)
+    cos = model.rope_cos[:T0].to(device=device, dtype=x.dtype)
+    sin = model.rope_sin[:T0].to(device=device, dtype=x.dtype)
+    for layer_idx, blk in enumerate(model.blocks):
+        h = blk.norm1(x)
+        attn = blk.attn
+        q = attn.q_proj(h).view(1, T0, attn.n_head, attn.head_dim).transpose(1, 2)
+        k = attn.k_proj(h).view(1, T0, attn.n_kv_head, attn.head_dim).transpose(1, 2)
+        v = attn.v_proj(h).view(1, T0, attn.n_kv_head, attn.head_dim).transpose(1, 2)
+        q, k = apply_rope(q, cos, sin), apply_rope(k, cos, sin)
+        for pos in range(T0):
+            kv_mgr.write_token(layer_idx, r.block_table[pos // kv_mgr.block_size], pos % kv_mgr.block_size, k[0, :, pos, :], v[0, :, pos, :])
+        if attn.n_rep > 1:
+            k = k.unsqueeze(2).expand(1, attn.n_kv_head, attn.n_rep, T0, attn.head_dim).reshape(1, attn.n_head, T0, attn.head_dim)
+            v = v.unsqueeze(2).expand(1, attn.n_kv_head, attn.n_rep, T0, attn.head_dim).reshape(1, attn.n_head, T0, attn.head_dim)
+        y = torch.nn.functional.scaled_dot_product_attention(q, k, v, is_causal=(T0 > 1)).transpose(1, 2).contiguous().view(1, T0, -1)
+        x = x + attn.o_proj(y)
+        x = x + blk.ffn(blk.norm2(x))
+    logits = model.lm_head(model.norm_f(x[:, -1:, :]))[0, 0]
+    nxt = sample_next_token(logits, job.temperature, job.top_p)
+    r.seq_len = T0
+    r.gen_ids.append(nxt)
+    r.prefilled = True
+    r.t_first_tok = time.perf_counter()
+    return nxt
+
+
+def _check_and_strip_stop(text: str, stops: list[str]) -> tuple[bool, str]:
+    for s in stops:
+        if s and s in text:
+            return True, text.split(s, 1)[0]
+    return False, text
 
 
 @torch.no_grad()
@@ -217,14 +263,20 @@ class MiniServeV2Engine:
                 self.pending = [j for j in self.pending if not j.cancelled]
                 while len(self.active) < self.max_batch and self.pending:
                     job = self.pending.pop(0)
-                    prefill_request(self.model, self.kv_mgr, job.req, self.device)
+                    prefill_with_sampling(self.model, self.kv_mgr, job, self.device)
                     first_piece = self.tok.decode([job.req.gen_ids[-1]])
                     job.generated_text += first_piece
-                    self._emit(job, {"done": False, "delta": first_piece})
-                    if len(job.req.gen_ids) >= job.req.max_new_tokens or any(s in job.generated_text for s in job.stop):
-                        self._finish_job(job, "stop" if any(s in job.generated_text for s in job.stop) else "length")
+                    hit_stop, clean = _check_and_strip_stop(job.generated_text, job.stop)
+                    if hit_stop:
+                        if clean:
+                            self._emit(job, {"done": False, "delta": clean})
+                        self._finish_job(job, "stop")
                     else:
-                        self.active.append(job)
+                        self._emit(job, {"done": False, "delta": first_piece})
+                        if len(job.req.gen_ids) >= job.req.max_new_tokens:
+                            self._finish_job(job, "length")
+                        else:
+                            self.active.append(job)
 
             if not self.active:
                 time.sleep(0.002)
@@ -245,13 +297,20 @@ class MiniServeV2Engine:
             still = []
             for job, tok in zip(self.active, next_toks):
                 piece = self.tok.decode([tok])
+                prev_len = len(job.generated_text)
                 job.generated_text += piece
-                self._emit(job, {"done": False, "delta": piece})
-                hit_stop = any(s in job.generated_text for s in job.stop)
-                if hit_stop or len(job.req.gen_ids) >= job.req.max_new_tokens:
-                    self._finish_job(job, "stop" if hit_stop else "length")
+                hit_stop, clean = _check_and_strip_stop(job.generated_text, job.stop)
+                if hit_stop:
+                    rem = clean[prev_len:]
+                    if rem:
+                        self._emit(job, {"done": False, "delta": rem})
+                    self._finish_job(job, "stop")
                 else:
-                    still.append(job)
+                    self._emit(job, {"done": False, "delta": piece})
+                    if len(job.req.gen_ids) >= job.req.max_new_tokens:
+                        self._finish_job(job, "length")
+                    else:
+                        still.append(job)
             self.active = still
 
 
