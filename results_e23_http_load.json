@@ -1,0 +1,16 @@
+{
+  "concurrent_requests": 12,
+  "total_sec": 1.508,
+  "http_req_per_sec": 7.96,
+  "http_agg_tok_per_sec": 297.0,
+  "ttft_p50_ms": 108.0,
+  "ttft_p95_ms": 500.2,
+  "e2e_p50_ms": 648.9,
+  "server_metrics": {
+    "total_completed": 13,
+    "total_tokens_gen": 464,
+    "peak_kv_blocks": 16,
+    "free_kv_blocks": 256
+  },
+  "sample_output": "人間の脳は、人間の脳を、人間の脳を、人間の脳を、人間の脳を、人間の脳を、"
+}
