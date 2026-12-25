@@ -1,0 +1,58 @@
+{
+  "e20h_fair_sdpa": [
+    {
+      "B": 1,
+      "T": 1024,
+      "sdpa_expand_ms": 0.073,
+      "sdpa_preexp_ms": 0.063,
+      "sdpa_enable_gqa_ms": 1.379,
+      "triton_fa_ms": 0.045
+    },
+    {
+      "B": 8,
+      "T": 1024,
+      "sdpa_expand_ms": 0.346,
+      "sdpa_preexp_ms": 0.26,
+      "sdpa_enable_gqa_ms": 11.492,
+      "triton_fa_ms": 0.205
+    }
+  ],
+  "e20i_last_token_lmhead": [
+    {
+      "B": 1,
+      "T": 512,
+      "full_lmhead_ms": 13.368,
+      "last_tok_ms": 13.147,
+      "speedup": 1.02,
+      "vram_full_mib": 330.7,
+      "vram_last_mib": 305.4
+    },
+    {
+      "B": 4,
+      "T": 512,
+      "full_lmhead_ms": 13.17,
+      "last_tok_ms": 13.009,
+      "speedup": 1.01,
+      "vram_full_mib": 437.2,
+      "vram_last_mib": 336.2
+    },
+    {
+      "B": 8,
+      "T": 512,
+      "full_lmhead_ms": 24.093,
+      "last_tok_ms": 21.963,
+      "speedup": 1.1,
+      "vram_full_mib": 580.2,
+      "vram_last_mib": 379.2
+    },
+    {
+      "B": 8,
+      "T": 1024,
+      "full_lmhead_ms": 53.632,
+      "last_tok_ms": 50.332,
+      "speedup": 1.07,
+      "vram_full_mib": 863.2,
+      "vram_last_mib": 460.2
+    }
+  ]
+}

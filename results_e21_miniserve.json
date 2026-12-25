@@ -1,0 +1,27 @@
+{
+  "static_batching": {
+    "mode": "static_batching",
+    "requests": 24,
+    "total_sec": 16.384,
+    "req_per_sec": 1.46,
+    "agg_tok_per_sec": 62.7,
+    "ttft_p50_ms": 5382.7,
+    "ttft_p95_ms": 11155.1,
+    "e2e_p50_ms": 10929.1,
+    "peak_kv_blocks": 93,
+    "peak_kv_mib": 23.25
+  },
+  "continuous_batching": {
+    "mode": "continuous_batching",
+    "requests": 24,
+    "total_sec": 6.957,
+    "req_per_sec": 3.45,
+    "agg_tok_per_sec": 147.6,
+    "ttft_p50_ms": 1293.5,
+    "ttft_p95_ms": 3795.6,
+    "e2e_p50_ms": 3240.2,
+    "peak_kv_blocks": 52,
+    "peak_kv_mib": 13.0
+  },
+  "throughput_speedup": 2.35
+}
