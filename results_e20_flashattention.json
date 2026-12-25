@@ -1,0 +1,78 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "gqa": "12Q/4KV, D=64",
+  "results": [
+    {
+      "B": 1,
+      "T": 128,
+      "naive_ms": 0.1931,
+      "sdpa_ms": 0.0532,
+      "triton_fa_ms": 0.0372,
+      "speedup_vs_naive": 5.19,
+      "triton_vs_sdpa": 1.43,
+      "vram_naive_mib": 11.1,
+      "vram_triton_mib": 9.0,
+      "max_abs_err": 0.00049
+    },
+    {
+      "B": 1,
+      "T": 512,
+      "naive_ms": 0.1905,
+      "sdpa_ms": 0.0563,
+      "triton_fa_ms": 0.042,
+      "speedup_vs_naive": 4.54,
+      "triton_vs_sdpa": 1.34,
+      "vram_naive_mib": 42.6,
+      "vram_triton_mib": 11.6,
+      "max_abs_err": 0.00098
+    },
+    {
+      "B": 1,
+      "T": 1024,
+      "naive_ms": 0.8049,
+      "sdpa_ms": 0.0737,
+      "triton_fa_ms": 0.0461,
+      "speedup_vs_naive": 17.46,
+      "triton_vs_sdpa": 1.6,
+      "vram_naive_mib": 137.6,
+      "vram_triton_mib": 15.1,
+      "max_abs_err": 0.00049
+    },
+    {
+      "B": 4,
+      "T": 512,
+      "naive_ms": 0.8202,
+      "sdpa_ms": 0.0604,
+      "triton_fa_ms": 0.0389,
+      "speedup_vs_naive": 21.08,
+      "triton_vs_sdpa": 1.55,
+      "vram_naive_mib": 145.4,
+      "vram_triton_mib": 22.1,
+      "max_abs_err": 0.00098
+    },
+    {
+      "B": 8,
+      "T": 512,
+      "naive_ms": 2.1883,
+      "sdpa_ms": 0.0993,
+      "triton_fa_ms": 0.0625,
+      "speedup_vs_naive": 35.01,
+      "triton_vs_sdpa": 1.59,
+      "vram_naive_mib": 283.4,
+      "vram_triton_mib": 37.1,
+      "max_abs_err": 0.00098
+    },
+    {
+      "B": 8,
+      "T": 1024,
+      "naive_ms": 9.1469,
+      "sdpa_ms": 0.3338,
+      "triton_fa_ms": 0.2038,
+      "speedup_vs_naive": 44.88,
+      "triton_vs_sdpa": 1.64,
+      "vram_naive_mib": 1037.1,
+      "vram_triton_mib": 64.1,
+      "max_abs_err": 0.00098
+    }
+  ]
+}
