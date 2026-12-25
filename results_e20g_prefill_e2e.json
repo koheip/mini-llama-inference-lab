@@ -1,0 +1,38 @@
+[
+  {
+    "B": 1,
+    "T": 512,
+    "sdpa_ttft_ms": 12.46,
+    "triton_fa_ttft_ms": 12.71,
+    "speedup": 0.98,
+    "triton_prefill_tok_s": 40271.0,
+    "top1_match_pct": 100.0
+  },
+  {
+    "B": 4,
+    "T": 512,
+    "sdpa_ttft_ms": 14.07,
+    "triton_fa_ttft_ms": 13.51,
+    "speedup": 1.041,
+    "triton_prefill_tok_s": 151555.0,
+    "top1_match_pct": 100.0
+  },
+  {
+    "B": 8,
+    "T": 512,
+    "sdpa_ttft_ms": 25.75,
+    "triton_fa_ttft_ms": 25.7,
+    "speedup": 1.002,
+    "triton_prefill_tok_s": 159407.0,
+    "top1_match_pct": 100.0
+  },
+  {
+    "B": 8,
+    "T": 1024,
+    "sdpa_ttft_ms": 58.32,
+    "triton_fa_ttft_ms": 56.88,
+    "speedup": 1.025,
+    "triton_prefill_tok_s": 144013.0,
+    "top1_match_pct": 100.0
+  }
+]
