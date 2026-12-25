@@ -1,0 +1,97 @@
+{
+  "order": [
+    "E8_INT8_PyTorch",
+    "E3_FP16_PyTorch",
+    "E7c_FP16_Triton",
+    "E8_INT8_AllTriton",
+    "E0_Eager_FP16"
+  ],
+  "benchmarks": {
+    "E8_INT8_PyTorch": {
+      "mode": "E8_INT8_PyTorch",
+      "decode_median": 553.6,
+      "decode_p25": 548.1,
+      "decode_p75": 554.3,
+      "itl_p50_ms": 1.74,
+      "itl_p95_ms": 2.16,
+      "ttft_ms": 16.79,
+      "standalone_peak_vram_mb": 182.5,
+      "telemetry": {
+        "temp_c": 37,
+        "clock_mhz": 2760,
+        "power_w": 79.51
+      },
+      "vs_e0": 7.27
+    },
+    "E3_FP16_PyTorch": {
+      "mode": "E3_FP16_PyTorch",
+      "decode_median": 494.1,
+      "decode_p25": 484.1,
+      "decode_p75": 505.6,
+      "itl_p50_ms": 1.93,
+      "itl_p95_ms": 2.44,
+      "ttft_ms": 13.91,
+      "standalone_peak_vram_mb": 281.8,
+      "telemetry": {
+        "temp_c": 39,
+        "clock_mhz": 2760,
+        "power_w": 91.43
+      },
+      "vs_e0": 6.49
+    },
+    "E7c_FP16_Triton": {
+      "mode": "E7c_FP16_Triton",
+      "decode_median": 614.7,
+      "decode_p25": 610.2,
+      "decode_p75": 631.2,
+      "itl_p50_ms": 1.52,
+      "itl_p95_ms": 2.03,
+      "ttft_ms": 12.12,
+      "standalone_peak_vram_mb": 281.8,
+      "telemetry": {
+        "temp_c": 40,
+        "clock_mhz": 2760,
+        "power_w": 95.26
+      },
+      "vs_e0": 8.08
+    },
+    "E8_INT8_AllTriton": {
+      "mode": "E8_INT8_AllTriton",
+      "decode_median": 719.2,
+      "decode_p25": 714.8,
+      "decode_p75": 724.2,
+      "itl_p50_ms": 1.31,
+      "itl_p95_ms": 1.76,
+      "ttft_ms": 16.28,
+      "standalone_peak_vram_mb": 182.5,
+      "telemetry": {
+        "temp_c": 38,
+        "clock_mhz": 2760,
+        "power_w": 61.58
+      },
+      "vs_e0": 9.45
+    },
+    "E0_Eager_FP16": {
+      "mode": "E0_Eager_FP16",
+      "decode_median": 76.1,
+      "decode_p25": 74.8,
+      "decode_p75": 77.5,
+      "itl_p50_ms": 12.69,
+      "itl_p95_ms": 15.35,
+      "ttft_ms": 14.59,
+      "standalone_peak_vram_mb": 263.8,
+      "telemetry": {
+        "temp_c": 34,
+        "clock_mhz": 1725,
+        "power_w": 28.43
+      },
+      "vs_e0": 1.0
+    }
+  },
+  "e8_quality": {
+    "prompts": 5,
+    "tokens_per_prompt": 24,
+    "e8_vs_e4_greedy_match_pct": 100.0,
+    "e8_vs_fp16_greedy_match_pct": 100.0
+  }
+}
