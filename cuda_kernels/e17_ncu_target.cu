@@ -120,7 +120,9 @@ __global__ void wmma_smem_4096_kernel(const half* __restrict__ A, const half* __
 int main() {
     int N32 = 2048;
     float *dA, *dB, *dC;
-    cudaMalloc(&dA, (size_t)N32 * N32 * 4); cudaMalloc(&dB, (size_t)N32 * N32 * 4); cudaMalloc(&dC, (size_t)N32 * N32 * 4);
+    size_t sz32 = (size_t)N32 * N32 * sizeof(float);
+    cudaMalloc(&dA, sz32); cudaMalloc(&dB, sz32); cudaMalloc(&dC, sz32);
+    cudaMemset(dA, 0x3c, sz32); cudaMemset(dB, 0x3c, sz32); cudaMemset(dC, 0, sz32);
     sgemm_naive_kernel<<<dim3(N32/32, N32/32), dim3(32, 32)>>>(dA, dB, dC, N32);
     sgemm_tiled_smem_kernel<<<dim3(N32/32, N32/32), dim3(32, 32)>>>(dA, dB, dC, N32);
     sgemm_regblock_8x8_kernel<<<dim3(N32/128, N32/128), dim3(16, 16)>>>(dA, dB, dC, N32);
@@ -129,7 +131,9 @@ int main() {
 
     int N16 = 4096;
     half *hA, *hB, *hC;
-    cudaMalloc(&hA, (size_t)N16 * N16 * 2); cudaMalloc(&hB, (size_t)N16 * N16 * 2); cudaMalloc(&hC, (size_t)N16 * N16 * 2);
+    size_t sz16 = (size_t)N16 * N16 * sizeof(half);
+    cudaMalloc(&hA, sz16); cudaMalloc(&hB, sz16); cudaMalloc(&hC, sz16);
+    cudaMemset(hA, 0x38, sz16); cudaMemset(hB, 0x38, sz16); cudaMemset(hC, 0, sz16);
     wmma_direct_4096_kernel<<<dim3(N16/32, N16/32), 128>>>(hA, hB, hC, N16);
     wmma_smem_4096_kernel<<<dim3(N16/64, N16/64), 128>>>(hA, hB, hC, N16);
     cudaDeviceSynchronize();

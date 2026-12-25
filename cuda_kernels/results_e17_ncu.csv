@@ -1,0 +1,74 @@
+==PROF== Connected to process 2057 (/tmp/e11_e12_e14)
+GPU: NVIDIA GeForce RTX 4070 Ti (SM 8.9, Peak DRAM BW = 504.2 GB/s)
+
+[E11] CUDA C++ Vector Add (1M FP16) max_abs_err = 0.00e+00
+
+[E12] CUDA C++ Warp-Reduction Fused RMSNorm (D=768, FP16)
+  M=   1 | CUDA C++ = 255.52 us | Eff BW =    0.0 GB/s | max_err = 4.87e-04
+  M=   8 | CUDA C++ = 244.14 us | Eff BW =    0.1 GB/s | max_err = 4.87e-04
+  M= 512 | CUDA C++ = 233.53 us | Eff BW =    6.7 GB/s | max_err = 4.87e-04
+  M=2048 | CUDA C++ = 246.52 us | Eff BW =   25.5 GB/s | max_err = 4.87e-04
+  M=8192 | CUDA C++ = 1198.61 us | Eff BW =   21.0 GB/s | max_err = 4.87e-04
+
+[E14] CUDA C++ Warp-Reduction Fused INT8 Weight-Only GEMV (B=1)
+  Q/O Proj     ( 768-> 768) | CUDA C++ =  12.79 us | Eff BW =   46.5 GB/s | max_err = 2.72e-04
+  K/V Proj     ( 768-> 256) | CUDA C++ =  13.61 us | Eff BW =   14.6 GB/s | max_err = 2.72e-04
+  FFN Gate/Up  ( 768->2048) | CUDA C++ =  13.29 us | Eff BW =  119.1 GB/s | max_err = 2.72e-04
+  FFN Down     (2048-> 768) | CUDA C++ =  10.46 us | Eff BW =  151.0 GB/s | max_err = 4.80e-04
+==PROF== Disconnected from process 2057
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","2057","e11_e12_e14","127.0.0.1","rmsnorm_fp16_warp_kernel(const __half *, const __half *, __half *, int, float)","1","7","(256, 1, 1)","(8192, 1, 1)","0","8.9","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","78.76"
+"0","2057","e11_e12_e14","127.0.0.1","rmsnorm_fp16_warp_kernel(const __half *, const __half *, __half *, int, float)","1","7","(256, 1, 1)","(8192, 1, 1)","0","8.9","Command line profiler metrics","gpu__time_duration.sum","nsecond","55840"
+"0","2057","e11_e12_e14","127.0.0.1","rmsnorm_fp16_warp_kernel(const __half *, const __half *, __half *, int, float)","1","7","(256, 1, 1)","(8192, 1, 1)","0","8.9","Command line profiler metrics","lts__t_sector_hit_rate.pct","%","50.22"
+"0","2057","e11_e12_e14","127.0.0.1","rmsnorm_fp16_warp_kernel(const __half *, const __half *, __half *, int, float)","1","7","(256, 1, 1)","(8192, 1, 1)","0","8.9","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","38.69"
+"0","2057","e11_e12_e14","127.0.0.1","rmsnorm_fp16_warp_kernel(const __half *, const __half *, __half *, int, float)","1","7","(256, 1, 1)","(8192, 1, 1)","0","8.9","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","91.82"
+GPU: NVIDIA GeForce RTX 4070 Ti (SM 8.9, Peak DRAM BW = 504.2 GB/s)
+
+[E11] CUDA C++ Vector Add (1M FP16) max_abs_err = 0.00e+00
+
+[E12] CUDA C++ Warp-Reduction Fused RMSNorm (D=768, FP16)
+  M=   1 | CUDA C++ =  15.71 us | Eff BW =    0.3 GB/s | max_err = 4.87e-04
+  M=   8 | CUDA C++ =  13.58 us | Eff BW =    1.9 GB/s | max_err = 4.87e-04
+  M= 512 | CUDA C++ =  11.77 us | Eff BW =  133.8 GB/s | max_err = 4.87e-04
+  M=2048 | CUDA C++ =  11.39 us | Eff BW =  552.3 GB/s | max_err = 4.87e-04
+  M=8192 | CUDA C++ =  26.71 us | Eff BW =  942.1 GB/s | max_err = 4.87e-04
+
+[E14] CUDA C++ Warp-Reduction Fused INT8 Weight-Only GEMV (B=1)
+  Q/O Proj     ( 768-> 768) | CUDA C++ = 230.48 us | Eff BW =    2.6 GB/s | max_err = 2.72e-04
+  K/V Proj     ( 768-> 256) | CUDA C++ = 243.73 us | Eff BW =    0.8 GB/s | max_err = 2.72e-04
+  FFN Gate/Up  ( 768->2048) | CUDA C++ = 895.24 us | Eff BW =    1.8 GB/s | max_err = 2.72e-04
+  FFN Down     (2048-> 768) | CUDA C++ =  12.71 us | Eff BW =  124.3 GB/s | max_err = 4.80e-04
+==PROF== Disconnected from process 2084
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","2084","e11_e12_e14","127.0.0.1","int8_gemv_warp_kernel(const __half *, const signed char *, const __half *, __half *, int, int)","1","7","(256, 1, 1)","(256, 1, 1)","0","8.9","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","59.36"
+"0","2084","e11_e12_e14","127.0.0.1","int8_gemv_warp_kernel(const __half *, const signed char *, const __half *, __half *, int, int)","1","7","(256, 1, 1)","(256, 1, 1)","0","8.9","Command line profiler metrics","gpu__time_duration.sum","nsecond","6496"
+"0","2084","e11_e12_e14","127.0.0.1","int8_gemv_warp_kernel(const __half *, const signed char *, const __half *, __half *, int, int)","1","7","(256, 1, 1)","(256, 1, 1)","0","8.9","Command line profiler metrics","lts__t_sector_hit_rate.pct","%","9.75"
+"0","2084","e11_e12_e14","127.0.0.1","int8_gemv_warp_kernel(const __half *, const signed char *, const __half *, __half *, int, int)","1","7","(256, 1, 1)","(256, 1, 1)","0","8.9","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","26.72"
+"0","2084","e11_e12_e14","127.0.0.1","int8_gemv_warp_kernel(const __half *, const signed char *, const __half *, __half *, int, int)","1","7","(256, 1, 1)","(256, 1, 1)","0","8.9","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","64.43"
+==PROF== Disconnected from process 2111
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","2111","e17_target","127.0.0.1","sgemm_naive_kernel(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","2.00"
+"0","2111","e17_target","127.0.0.1","sgemm_naive_kernel(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","gpu__time_duration.sum","nsecond","8813024"
+"0","2111","e17_target","127.0.0.1","sgemm_naive_kernel(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","lts__t_sector_hit_rate.pct","%","97.73"
+"0","2111","e17_target","127.0.0.1","sgemm_naive_kernel(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","97.38"
+"0","2111","e17_target","127.0.0.1","sgemm_naive_kernel(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","65.80"
+"1","2111","e17_target","127.0.0.1","sgemm_tiled_smem_kernel(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","1.72"
+"1","2111","e17_target","127.0.0.1","sgemm_tiled_smem_kernel(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","gpu__time_duration.sum","nsecond","9512896"
+"1","2111","e17_target","127.0.0.1","sgemm_tiled_smem_kernel(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","lts__t_sector_hit_rate.pct","%","97.40"
+"1","2111","e17_target","127.0.0.1","sgemm_tiled_smem_kernel(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","89.96"
+"1","2111","e17_target","127.0.0.1","sgemm_tiled_smem_kernel(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","66.65"
+"2","2111","e17_target","127.0.0.1","sgemm_regblock_8x8_kernel(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(16, 16, 1)","0","8.9","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","11.56"
+"2","2111","e17_target","127.0.0.1","sgemm_regblock_8x8_kernel(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(16, 16, 1)","0","8.9","Command line profiler metrics","gpu__time_duration.sum","nsecond","1411104"
+"2","2111","e17_target","127.0.0.1","sgemm_regblock_8x8_kernel(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(16, 16, 1)","0","8.9","Command line profiler metrics","lts__t_sector_hit_rate.pct","%","91.63"
+"2","2111","e17_target","127.0.0.1","sgemm_regblock_8x8_kernel(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(16, 16, 1)","0","8.9","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","47.33"
+"2","2111","e17_target","127.0.0.1","sgemm_regblock_8x8_kernel(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(16, 16, 1)","0","8.9","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","31.57"
+"3","2111","e17_target","127.0.0.1","wmma_direct_4096_kernel(const __half *, const __half *, __half *, int)","1","7","(128, 1, 1)","(128, 128, 1)","0","8.9","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","4.34"
+"3","2111","e17_target","127.0.0.1","wmma_direct_4096_kernel(const __half *, const __half *, __half *, int)","1","7","(128, 1, 1)","(128, 128, 1)","0","8.9","Command line profiler metrics","gpu__time_duration.sum","nsecond","13900128"
+"3","2111","e17_target","127.0.0.1","wmma_direct_4096_kernel(const __half *, const __half *, __half *, int)","1","7","(128, 1, 1)","(128, 128, 1)","0","8.9","Command line profiler metrics","lts__t_sector_hit_rate.pct","%","99.07"
+"3","2111","e17_target","127.0.0.1","wmma_direct_4096_kernel(const __half *, const __half *, __half *, int)","1","7","(128, 1, 1)","(128, 128, 1)","0","8.9","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","22.46"
+"3","2111","e17_target","127.0.0.1","wmma_direct_4096_kernel(const __half *, const __half *, __half *, int)","1","7","(128, 1, 1)","(128, 128, 1)","0","8.9","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","97.34"
+"4","2111","e17_target","127.0.0.1","wmma_smem_4096_kernel(const __half *, const __half *, __half *, int)","1","7","(128, 1, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","10.28"
+"4","2111","e17_target","127.0.0.1","wmma_smem_4096_kernel(const __half *, const __half *, __half *, int)","1","7","(128, 1, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","gpu__time_duration.sum","nsecond","2239360"
+"4","2111","e17_target","127.0.0.1","wmma_smem_4096_kernel(const __half *, const __half *, __half *, int)","1","7","(128, 1, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","lts__t_sector_hit_rate.pct","%","98.23"
+"4","2111","e17_target","127.0.0.1","wmma_smem_4096_kernel(const __half *, const __half *, __half *, int)","1","7","(128, 1, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","43.67"
+"4","2111","e17_target","127.0.0.1","wmma_smem_4096_kernel(const __half *, const __half *, __half *, int)","1","7","(128, 1, 1)","(64, 64, 1)","0","8.9","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","48.59"

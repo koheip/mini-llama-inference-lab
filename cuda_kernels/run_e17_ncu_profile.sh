@@ -1,20 +1,15 @@
 #!/usr/bin/env bash
+set -e
 METRICS="gpu__time_duration.sum,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct,sm__throughput.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active"
 
-run_ncu() {
-  local label="$1"
-  local regex="$2"
-  local skip="$3"
-  local bin="$4"
-  echo "=== ${label} ==="
-  LD_LIBRARY_PATH=/usr/lib/wsl/lib ncu --metrics "${METRICS}" --kernel-name "regex:${regex}" --launch-skip "${skip}" --launch-count 1 "${bin}" 2>&1 \
-    | grep -E "dram__throughput|gpu__time_duration|lts__t_sector_hit_rate|sm__throughput|sm__warps_active|ERROR"
-}
+nvcc -O3 -arch=sm_89 e11_e12_e14_kernels.cu -o /tmp/e11_e12_e14
+nvcc -O3 -arch=sm_89 e17_ncu_target.cu -o /tmp/e17_target
 
-run_ncu "E12_RMSNorm_M8192"      "rmsnorm_fp16_warp_kernel"  1500 /tmp/e11_e12_e14
-run_ncu "E14_INT8_GEMV_768x2048" "int8_gemv_warp_kernel"      750 /tmp/e11_e12_e14
-run_ncu "E15_Naive_SGEMM"        "sgemm_naive_kernel"           0 /tmp/e15
-run_ncu "E15_Tiled_SGEMM"        "sgemm_tiled_smem_kernel"      0 /tmp/e15
-run_ncu "E15b_RegBlock8x8"       "sgemm_regblock_8x8_kernel"    0 /tmp/e15
-run_ncu "E16_Direct_WMMA"        "wmma_fp16_gemm_kernel"        0 /tmp/e16
-run_ncu "E19_SMEM_WMMA"          "wmma_smem_64x64_kernel"       0 /tmp/e19
+OUT_CSV="results_e17_ncu.csv"
+rm -f "${OUT_CSV}"
+
+ncu --csv --metrics "${METRICS}" --kernel-name "regex:rmsnorm_fp16_warp_kernel" --launch-skip 1500 --launch-count 1 /tmp/e11_e12_e14 > "${OUT_CSV}" 2>/dev/null
+ncu --csv --metrics "${METRICS}" --kernel-name "regex:int8_gemv_warp_kernel" --launch-skip 750 --launch-count 1 /tmp/e11_e12_e14 | tail -n +2 >> "${OUT_CSV}" 2>/dev/null
+ncu --csv --metrics "${METRICS}" /tmp/e17_target | tail -n +2 >> "${OUT_CSV}" 2>/dev/null
+
+echo "Saved reproducible Nsight Compute CSV -> ${OUT_CSV}"
