@@ -1,0 +1,6 @@
+{
+  "world_size": 2,
+  "backend": "gloo",
+  "tp_max_abs_err": 6e-08,
+  "pp_max_abs_err": 0.0
+}
