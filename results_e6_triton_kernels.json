@@ -1,0 +1,141 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "peak_bw_gbs": 504.2,
+  "vector_add_max_err": 0.0,
+  "rmsnorm": [
+    {
+      "M": 1,
+      "D": 768,
+      "max_abs_err": 0.0,
+      "eager_us": 85.49,
+      "triton_us": 40.96,
+      "speedup": 2.09,
+      "eager_bw_gbs": 0.1,
+      "triton_bw_gbs": 0.1,
+      "pct_peak_bw": 0.0
+    },
+    {
+      "M": 8,
+      "D": 768,
+      "max_abs_err": 0.0,
+      "eager_us": 82.37,
+      "triton_us": 41.2,
+      "speedup": 2.0,
+      "eager_bw_gbs": 0.3,
+      "triton_bw_gbs": 0.6,
+      "pct_peak_bw": 0.1
+    },
+    {
+      "M": 32,
+      "D": 768,
+      "max_abs_err": 0.000488,
+      "eager_us": 88.45,
+      "triton_us": 40.11,
+      "speedup": 2.21,
+      "eager_bw_gbs": 1.1,
+      "triton_bw_gbs": 2.5,
+      "pct_peak_bw": 0.5
+    },
+    {
+      "M": 512,
+      "D": 768,
+      "max_abs_err": 0.001953,
+      "eager_us": 85.58,
+      "triton_us": 40.99,
+      "speedup": 2.09,
+      "eager_bw_gbs": 18.4,
+      "triton_bw_gbs": 38.4,
+      "pct_peak_bw": 7.6
+    },
+    {
+      "M": 2048,
+      "D": 768,
+      "max_abs_err": 0.000977,
+      "eager_us": 89.09,
+      "triton_us": 40.54,
+      "speedup": 2.2,
+      "eager_bw_gbs": 70.6,
+      "triton_bw_gbs": 155.2,
+      "pct_peak_bw": 30.8
+    },
+    {
+      "M": 8192,
+      "D": 768,
+      "max_abs_err": 0.001953,
+      "eager_us": 208.9,
+      "triton_us": 40.67,
+      "speedup": 5.14,
+      "eager_bw_gbs": 120.5,
+      "triton_bw_gbs": 618.8,
+      "pct_peak_bw": 122.7
+    }
+  ],
+  "swiglu": [
+    {
+      "M": 1,
+      "D_FF": 2048,
+      "max_abs_err": 0.001953,
+      "eager_us": 27.84,
+      "triton_us": 29.7,
+      "speedup": 0.94,
+      "eager_bw_gbs": 0.4,
+      "triton_bw_gbs": 0.4,
+      "pct_peak_bw": 0.1
+    },
+    {
+      "M": 8,
+      "D_FF": 2048,
+      "max_abs_err": 0.003906,
+      "eager_us": 25.94,
+      "triton_us": 32.46,
+      "speedup": 0.8,
+      "eager_bw_gbs": 3.8,
+      "triton_bw_gbs": 3.0,
+      "pct_peak_bw": 0.6
+    },
+    {
+      "M": 32,
+      "D_FF": 2048,
+      "max_abs_err": 0.007812,
+      "eager_us": 28.5,
+      "triton_us": 24.91,
+      "speedup": 1.14,
+      "eager_bw_gbs": 13.8,
+      "triton_bw_gbs": 15.8,
+      "pct_peak_bw": 3.1
+    },
+    {
+      "M": 512,
+      "D_FF": 2048,
+      "max_abs_err": 0.007812,
+      "eager_us": 20.48,
+      "triton_us": 27.65,
+      "speedup": 0.74,
+      "eager_bw_gbs": 307.2,
+      "triton_bw_gbs": 227.6,
+      "pct_peak_bw": 45.1
+    },
+    {
+      "M": 2048,
+      "D_FF": 2048,
+      "max_abs_err": 0.007812,
+      "eager_us": 23.55,
+      "triton_us": 29.52,
+      "speedup": 0.8,
+      "eager_bw_gbs": 1068.5,
+      "triton_bw_gbs": 852.5,
+      "pct_peak_bw": 169.1
+    },
+    {
+      "M": 8192,
+      "D_FF": 2048,
+      "max_abs_err": 0.007812,
+      "eager_us": 359.98,
+      "triton_us": 234.5,
+      "speedup": 1.54,
+      "eager_bw_gbs": 279.6,
+      "triton_bw_gbs": 429.3,
+      "pct_peak_bw": 85.1
+    }
+  ]
+}
